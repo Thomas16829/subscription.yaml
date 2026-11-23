@@ -138,19 +138,19 @@ proxies:
 
   - name: "🇭🇰 香港02[直连]"
     type: vless
-    server: hk01ngnmsl.sys-metric-report.com
+    server: jp02ngnmsl.sys-metric-report.com
     port: 8443
     uuid: 1ca8d621-8ddd-4f31-b244-7158384db348
     alterId: 0
     cipher: auto
     udp: true
-    flow: xtls-rprx-vision
     tls: true
-    servername: hkngsmsb.cfastcdn.com
+    flow: xtls-rprx-vision
+    servername: jpngsmsb.cfastcdn.com
+    client-fingerprint: edge
     reality-opts:
-      public-key: wTj25clRfdC8-MKIEHuo-OF2uIVDzl1xgah9WXgUtAg
-      short-id: 339c6ef1
-    client-fingerprint: ios
+      public-key: XiUD90ocvXnBVVORhpjr0A9EHX76LpSrL3jz3v-nrGw
+      short-id: aa266a59
 
   - name: "🇭🇰 香港03[直连]"
     type: vless
@@ -184,20 +184,21 @@ proxies:
       public-key: rKcoTZcg7dTRwB4pLPMluoLXs4S3uF4IjB96d_xnfQ4
       short-id: a86d7a1c
 
-  - name: "🇰🇷 韩国01[直连]"
+  - name: "🇯🇵 日本02[直连]"
     type: vless
-    server: kr01ngnmsl.sys-metric-report.com
+    server: jp03ngnmsl.sys-metric-report.com
     port: 8443
     uuid: 1ca8d621-8ddd-4f31-b244-7158384db348
-    network: tcp
+    alterId: 0
+    cipher: auto
     udp: true
-    tls: true
     flow: xtls-rprx-vision
-    servername: krngsmsb.cfastcdn.com
-    client-fingerprint: safari
+    tls: true
+    servername: jpngsmsb.cfastcdn.com
     reality-opts:
-      public-key: "-Ah1R_yf6g__5sVtXVpnodlTfJIAJaTO6HzogJ6BDHM"
-      short-id: 7078013e
+      public-key: "-G_W_hNpLGLxUJ2tcyVL5wexUG4QKnp_Wd5s8bW9l0w"
+      short-id: ced80bfd
+    client-fingerprint: qq
 
   - name: "路線到期：2028-12-31"
     type: vless
@@ -342,7 +343,7 @@ proxy-groups:
       - "🇭🇰 香港02[直连]"
       - "🇭🇰 香港03[直连]"
       - "🇯🇵 日本01[直连]"
-      - "🇰🇷 韩国01[直连]"
+      - "🇯🇵 日本02[直连]"
       - "路線到期：2028-12-31"
       
       
