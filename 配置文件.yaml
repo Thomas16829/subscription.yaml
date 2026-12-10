@@ -200,7 +200,7 @@ proxies:
       short-id: ced80bfd
     client-fingerprint: qq
 
-  - name: "路線到期：2026-12-11"
+  - name: "路線到期：2027-01-11"
     type: vless
     server: jp02ngnmsl.sys-metric-report.com
     port: 8443
@@ -344,7 +344,7 @@ proxy-groups:
       - "🇭🇰 香港03[直连]"
       - "🇯🇵 日本01[直连]"
       - "🇯🇵 日本02[直连]"
-      - "路線到期：2026-12-11"
+      - "路線到期：2027-01-11"
       
       
     url: http://www.gstatic.com/generate_204
