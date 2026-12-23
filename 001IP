@@ -32,32 +32,36 @@ profile:
 # =====================
 
 dns:
-
   enable: true
-
   ipv6: false
-
   enhanced-mode: fake-ip
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
 
-
-  nameserver:
-
+  default-nameserver:
     - 223.5.5.5
     - 119.29.29.29
 
+  # 解析节点域名用，避免代理还没连上就解析失败
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
 
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+
+  # 国外 DNS 走链式代理，减少污染和泄露
   fallback:
-
-    - 8.8.8.8
-    - 1.1.1.1
-
+    - "https://1.1.1.1/dns-query#🇺🇸 住宅链式代理"
+    - "https://8.8.8.8/dns-query#🇺🇸 住宅链式代理"
 
   fallback-filter:
-
     geoip: true
-
     geoip-code: CN
-
 
 # =====================
 # 广告规则集
@@ -370,15 +374,20 @@ proxy-groups:
 
 rules:
 
-  # ---- 局域网/内网直连 ----
-   - IP-CIDR,127.0.0.0/8,DIRECT
-   - IP-CIDR,192.168.0.0/16,DIRECT
-   - IP-CIDR,10.0.0.0/8,DIRECT
-   - IP-CIDR,172.16.0.0/12,DIRECT
+  # 局域网直连
+  - DOMAIN-SUFFIX,lan,DIRECT
+  - DOMAIN-SUFFIX,local,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
 
-  # ---- 广告拦截 ----
-   - RULE-SET,reject,REJECT
-   - RULE-SET,anti-ad,REJECT
+  # 广告拦截
+  - RULE-SET,reject,REJECT
+  - RULE-SET,anti-ad,REJECT
+
+  # Google 统一走代理（放在国内规则前，防止部分域名被判为直连）
+  - GEOSITE,google,🇺🇸 住宅链式代理
 
   # ---- 社媒（正则，优先住宅IP） ----
    - DOMAIN-REGEX,(.*\.)?(tiktok|facebook|instagram|linkedin).*,🇺🇸 住宅链式代理
@@ -475,9 +484,9 @@ rules:
    - DOMAIN-SUFFIX,github.com,🇺🇸 住宅链式代理
    - DOMAIN-SUFFIX,netflix.com,🇺🇸 住宅链式代理
 
-  # ---- 国内直连（放在所有"必须代理"规则之后） ----
-   - GEOSITE,cn,DIRECT
-   - GEOIP,CN,DIRECT
+  # 国内直连
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT
 
-  # ---- 默认兜底 ----
-   - MATCH,🇺🇸 住宅链式代理
+  # 其余全部（国外）走链式代理
+  - MATCH,🇺🇸 住宅链式代理
