@@ -119,13 +119,13 @@ proxy-providers:
 
 proxies:
 
-  # ---- 香港/日本 hysteria2（前置节点，用于住宅IP拨号） ----
+  # ---- 台湾vless （前置节点，用于住宅IP拨号） ----
   
 # =====================
-# 香港 HK
+# 台湾 🇹🇼 
 # =====================
 
-  - name: "🇭🇰 香港01[直连]"
+  - name: "🇹🇼 台湾01[直连]"
     type: vless
     server: hk02ngnmsl.sys-metric-report.com
     port: 8443
@@ -140,7 +140,7 @@ proxies:
       public-key: wTj25clRfdC8-MKIEHuo-OF2uIVDzl1xgah9WXgUtAg
       short-id: 339c6ef1
 
-  - name: "🇭🇰 香港02[直连]"
+  - name: "🇹🇼 台湾02[直连]"
     type: vless
     server: jp02ngnmsl.sys-metric-report.com
     port: 8443
@@ -156,7 +156,7 @@ proxies:
       public-key: XiUD90ocvXnBVVORhpjr0A9EHX76LpSrL3jz3v-nrGw
       short-id: aa266a59
 
-  - name: "🇭🇰 香港03[直连]"
+  - name: "🇹🇼 台湾03[直连]"
     type: vless
     server: sgp02ngnmsl.sys-metric-report.com
     port: 8443
@@ -295,30 +295,14 @@ proxies:
       headers:
         Host: thomas20265.ccwu.cc 
 
-  - name: "🇺🇸 洛杉矶"
-    type: vmess
-    server: 35.212.132.62
-    port: 56021
-    uuid: f9570768-93f0-40fa-bed6-14b3836dc7e0
-    alterId: 0
-    cipher: auto
-    udp: true
-
-    network: ws
-    ws-opts:
-      path: /f9570768-93f0-40fa-bed6-14b3836dc7e0-vm
-      headers:
-        Host: www.bing.com
-
-    tls: false      
-
+ 
 
 
 # =====================
 # 美国住宅IP
 # =====================
 
-  # ---- 美国住宅 IP（通过香港前置节点拨号） ----
+  # ---- 美国住宅 IP（通过台湾前置节点拨号） ----
 
   - name: "🇺🇸 住宅-洛杉矶"
     type: socks5
@@ -327,7 +311,7 @@ proxies:
     username: ntX7mnzCATL7
     password: hZ8F7mnGhVPd
     udp: true
-    dialer-proxy: "🇭🇰 香港前置"
+    dialer-proxy: "🇹🇼/🇯🇵 台湾/日本前置"
 
     
 # =====================
@@ -337,15 +321,15 @@ proxies:
 proxy-groups:
 
 
-  - name: "🇭🇰 香港前置"
+  - name: "🇹🇼/🇯🇵 台湾/日本前置"
 
     type: url-test
 
     proxies:
 
-      - "🇭🇰 香港01[直连]"
-      - "🇭🇰 香港02[直连]"
-      - "🇭🇰 香港03[直连]"
+      - "🇹🇼 台湾01[直连]"
+      - "🇹🇼 台湾02[直连]"
+      - "🇹🇼 台湾03[直连]"
       - "🇯🇵 日本01[直连]"
       - "🇯🇵 日本02[直连]"
       - "路線到期：2028-12-31"
