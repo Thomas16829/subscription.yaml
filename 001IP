@@ -188,7 +188,7 @@ proxies:
       public-key: rKcoTZcg7dTRwB4pLPMluoLXs4S3uF4IjB96d_xnfQ4
       short-id: a86d7a1c
 
-  - name: "🇯🇵 日本02[直連"
+  - name: "🇯🇵 日本02[直連]"
     type: vless
     server: jp03ngnmsl.sys-metric-report.com
     port: 8443
