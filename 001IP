@@ -374,20 +374,19 @@ proxy-groups:
 
 rules:
 
-  # 局域网直连
-  - DOMAIN-SUFFIX,lan,DIRECT
-  - DOMAIN-SUFFIX,local,DIRECT
-  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
-  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
-  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
-  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+   - DOMAIN-SUFFIX,lan,DIRECT
+   - DOMAIN-SUFFIX,local,DIRECT
+   - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+   - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+   - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+   - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
 
   # 广告拦截
-  - RULE-SET,reject,REJECT
-  - RULE-SET,anti-ad,REJECT
+   - RULE-SET,reject,REJECT
+   - RULE-SET,anti-ad,REJECT
 
   # Google 统一走代理（放在国内规则前，防止部分域名被判为直连）
-  - GEOSITE,google,🇺🇸 住宅链式代理
+   - GEOSITE,google,🇺🇸 住宅链式代理
 
   # ---- 社媒（正则，优先住宅IP） ----
    - DOMAIN-REGEX,(.*\.)?(tiktok|facebook|instagram|linkedin).*,🇺🇸 住宅链式代理
@@ -485,8 +484,8 @@ rules:
    - DOMAIN-SUFFIX,netflix.com,🇺🇸 住宅链式代理
 
   # 国内直连
-  - GEOSITE,cn,DIRECT
-  - GEOIP,CN,DIRECT
+   - GEOSITE,cn,DIRECT
+   - GEOIP,CN,DIRECT
 
   # 其余全部（国外）走链式代理
-  - MATCH,🇺🇸 住宅链式代理
+   - MATCH,🇺🇸 住宅链式代理
