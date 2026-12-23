@@ -125,7 +125,7 @@ proxies:
 # 台湾 🇹🇼 
 # =====================
 
-  - name: "🇹🇼 台灣01[直连]"
+  - name: "🇹🇼 台灣01[直連]"
     type: vless
     server: hk02ngnmsl.sys-metric-report.com
     port: 8443
@@ -140,7 +140,7 @@ proxies:
       public-key: wTj25clRfdC8-MKIEHuo-OF2uIVDzl1xgah9WXgUtAg
       short-id: 339c6ef1
 
-  - name: "🇹🇼 台灣02[直连]"
+  - name: "🇹🇼 台灣02[直連]"
     type: vless
     server: jp02ngnmsl.sys-metric-report.com
     port: 8443
@@ -156,7 +156,7 @@ proxies:
       public-key: XiUD90ocvXnBVVORhpjr0A9EHX76LpSrL3jz3v-nrGw
       short-id: aa266a59
 
-  - name: "🇹🇼 台灣03[直连]"
+  - name: "🇹🇼 台灣03[直連]"
     type: vless
     server: sgp02ngnmsl.sys-metric-report.com
     port: 8443
@@ -173,7 +173,7 @@ proxies:
     client-fingerprint: firefox
 
 
-  - name: "🇯🇵 日本01[直连]"
+  - name: "🇯🇵 日本01[直連]"
     type: vless
     server: jp01ngnmsl.sys-metric-report.com
     port: 8443
@@ -188,7 +188,7 @@ proxies:
       public-key: rKcoTZcg7dTRwB4pLPMluoLXs4S3uF4IjB96d_xnfQ4
       short-id: a86d7a1c
 
-  - name: "🇯🇵 日本02[直连]"
+  - name: "🇯🇵 日本02[直連"
     type: vless
     server: jp03ngnmsl.sys-metric-report.com
     port: 8443
@@ -250,11 +250,11 @@ proxy-groups:
 
     proxies:
 
-      - "🇹🇼 台灣01[直连]"
-      - "🇹🇼 台灣02[直连]"
-      - "🇹🇼 台灣03[直连]"
-      - "🇯🇵 日本01[直连]"
-      - "🇯🇵 日本02[直连]"
+      - "🇹🇼 台灣01[直連]"
+      - "🇹🇼 台灣02[直連]"
+      - "🇹🇼 台灣03[直連]"
+      - "🇯🇵 日本01[直連]"
+      - "🇯🇵 日本02[直連]"
       - "線路到期：2028-12-31"
       
       
